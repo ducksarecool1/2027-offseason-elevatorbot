@@ -13,9 +13,13 @@ public interface ElevatorIO {
 
     @AutoLog
     public static class ElevatorIOInputs {
-        public double appliedVoltage;
-        public double motorCurrentAmps;
-        public double temperatureCelsius;
+        public double leaderAppliedVoltage;
+        public double leaderMotorCurrentAmps;
+        public double leaderTemperatureCelsius;
+
+        public double followerAppliedVoltage;
+        public double followerMotorCurrentAmps;
+        public double followerTemperatureCelsius;
 
         public double positionMeters;
         public double velocityMetersPerSecond;
