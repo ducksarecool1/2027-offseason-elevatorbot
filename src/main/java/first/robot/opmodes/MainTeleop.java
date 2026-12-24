@@ -5,6 +5,7 @@ import org.wpilib.opmode.PeriodicOpMode;
 import org.wpilib.opmode.Teleop;
 
 import first.robot.Robot;
+import first.robot.subsystems.elevator.ElevatorConstants;
 
 @Teleop
 public class MainTeleop extends PeriodicOpMode {
@@ -15,6 +16,7 @@ public class MainTeleop extends PeriodicOpMode {
         this.robot = robot;
         robot.elevator.setDefaultCommand(
             robot.elevator.runVoltageCommand(() -> -OP_CONTROLLER.getLeftY()));
+        OP_CONTROLLER.a().whileTrue(robot.elevator.runVoltageCommand(()->3+ElevatorConstants.kG));
 
     }
 
