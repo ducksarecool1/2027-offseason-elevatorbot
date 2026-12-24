@@ -5,8 +5,8 @@
 package first.robot;
 
 import org.littletonrobotics.junction.LoggedOpModeRobot;
+import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandXboxController;
-import org.wpilib.framework.TimedRobot;
 import org.wpilib.tunable.Selectable;
 import org.wpilib.tunable.Tunables;
 
@@ -21,11 +21,23 @@ import first.robot.subsystems.elevator.ElevatorSubsystem;
 public class Robot extends LoggedOpModeRobot {
   private static final String DEFAULT_AUTO = "Default";
   private static final String CUSTOM_AUTO = "My Auto";
-  private static final CommandXboxController driveController = new CommandXboxController(0);
-  private ElevatorSubsystem subsystem;
+  //private static final CommandXboxController DRIVE_CONTROLLER = new CommandXboxController(0);
+  //private static final CommandXboxController OP_CONTROLLER = new CommandXboxController(1);
+  public final ElevatorSubsystem elevator;
   private String autoSelected;
   private final Selectable<String> chooser = new Selectable<>();
 
+  /**
+   * This function is run when the robot is first started up and should be used for any
+   * initialization code.
+   */
+  public Robot() {
+    chooser.addDefault("Default Auto", DEFAULT_AUTO);
+    chooser.add("My Auto", CUSTOM_AUTO);
+    Tunables.publish("Auto choices", chooser);
+    elevator = new ElevatorSubsystem(ElevatorIO.getIOByMode());
+  }
+  
   public enum OutputMode {
     REAL,
     SIM,
@@ -40,16 +52,7 @@ public class Robot extends LoggedOpModeRobot {
     }
     return OutputMode.REPLAY;
   }
-  /**
-   * This function is run when the robot is first started up and should be used for any
-   * initialization code.
-   */
-  public Robot() {
-    chooser.addDefault("Default Auto", DEFAULT_AUTO);
-    chooser.add("My Auto", CUSTOM_AUTO);
-    Tunables.publish("Auto choices", chooser);
-    subsystem = new ElevatorSubsystem(ElevatorIO.getIOByMode());
-  }
+  
 
   /**
    * This function is called every 20 ms, no matter the mode. Use this for items like diagnostics
@@ -59,8 +62,10 @@ public class Robot extends LoggedOpModeRobot {
    * SmartDashboard integrated updating.
    */
   @Override
-  public void robotPeriodic() {}
-
+  public void robotPeriodic() {
+    Scheduler.getDefault().run();
+  }
+    
   /** This function is called once when the robot is disabled. */
   @Override
   public void disabledInit() {}
