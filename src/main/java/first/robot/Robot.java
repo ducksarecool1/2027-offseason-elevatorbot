@@ -4,21 +4,42 @@
 
 package first.robot;
 
+import org.littletonrobotics.junction.LoggedOpModeRobot;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.TimedRobot;
 import org.wpilib.tunable.Selectable;
 import org.wpilib.tunable.Tunables;
+
+import first.robot.subsystems.elevator.ElevatorIO;
+import first.robot.subsystems.elevator.ElevatorSubsystem;
 
 /**
  * The methods in this class are called automatically corresponding to each mode, as described in
  * the TimedRobot documentation. If you change the name of this class or the package after creating
  * this project, you must also update the Main.java file in the project.
  */
-public class Robot extends TimedRobot {
+public class Robot extends LoggedOpModeRobot {
   private static final String DEFAULT_AUTO = "Default";
   private static final String CUSTOM_AUTO = "My Auto";
+  private static final CommandXboxController driveController = new CommandXboxController(0);
+  private ElevatorSubsystem subsystem;
   private String autoSelected;
   private final Selectable<String> chooser = new Selectable<>();
 
+  public enum OutputMode {
+    REAL,
+    SIM,
+    REPLAY
+  }
+
+  public static OutputMode getMode() {
+    if (isReal()) {
+      return OutputMode.REAL;
+    } else if (isSimulation()) {
+      return OutputMode.SIM;
+    }
+    return OutputMode.REPLAY;
+  }
   /**
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
@@ -27,6 +48,7 @@ public class Robot extends TimedRobot {
     chooser.addDefault("Default Auto", DEFAULT_AUTO);
     chooser.add("My Auto", CUSTOM_AUTO);
     Tunables.publish("Auto choices", chooser);
+    subsystem = new ElevatorSubsystem(ElevatorIO.getIOByMode());
   }
 
   /**
@@ -39,45 +61,6 @@ public class Robot extends TimedRobot {
   @Override
   public void robotPeriodic() {}
 
-  /**
-   * This autonomous (along with the chooser code above) shows how to select between different
-   * autonomous modes using the dashboard. The sendable chooser code works with the Java
-   * SmartDashboard. If you prefer the LabVIEW Dashboard, remove all of the chooser code and
-   * uncomment the getString line to get the auto name from the text box below the Gyro
-   *
-   * <p>You can add additional auto modes by adding additional comparisons to the switch structure
-   * below with additional strings. If using Selectable make sure to add them to the chooser code
-   * above as well.
-   */
-  @Override
-  public void autonomousInit() {
-    autoSelected = chooser.getSelected();
-    // autoSelected = SmartDashboard.getString("Auto Selector", DEFAULT_AUTO);
-    System.out.println("Auto selected: " + autoSelected);
-  }
-
-  /** This function is called periodically during autonomous. */
-  @Override
-  public void autonomousPeriodic() {
-    switch (autoSelected) {
-      case CUSTOM_AUTO:
-        // Put custom auto code here
-        break;
-      case DEFAULT_AUTO:
-      default:
-        // Put default auto code here
-        break;
-    }
-  }
-
-  /** This function is called once when teleop is enabled. */
-  @Override
-  public void teleopInit() {}
-
-  /** This function is called periodically during operator control. */
-  @Override
-  public void teleopPeriodic() {}
-
   /** This function is called once when the robot is disabled. */
   @Override
   public void disabledInit() {}
@@ -85,14 +68,6 @@ public class Robot extends TimedRobot {
   /** This function is called periodically when disabled. */
   @Override
   public void disabledPeriodic() {}
-
-  /** This function is called once when utility mode is enabled. */
-  @Override
-  public void utilityInit() {}
-
-  /** This function is called periodically during utility mode. */
-  @Override
-  public void utilityPeriodic() {}
 
   /** This function is called once when the robot is first started up. */
   @Override
