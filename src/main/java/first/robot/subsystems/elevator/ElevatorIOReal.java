@@ -2,9 +2,12 @@ package first.robot.subsystems.elevator;
 
 import org.wpilib.hardware.bus.CANPort;
 
+import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
+import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.config.SparkMaxConfig;
 
 public class ElevatorIOReal implements ElevatorIO {
     private final SparkMax MOTOR_LEADER;
@@ -15,6 +18,13 @@ public class ElevatorIOReal implements ElevatorIO {
         MOTOR_LEADER = new SparkMax(CANPort.CAN_S0, ElevatorConstants.CAN_ID_LEADER, MotorType.kBrushless);
         ENCODER = MOTOR_LEADER.getEncoder();
         MOTOR_FOLLOWER = new SparkMax(CANPort.CAN_S0, ElevatorConstants.CAN_ID_FOLLOWER, MotorType.kBrushless);
+
+        SparkMaxConfig elevatorConfig = new SparkMaxConfig();
+        SparkMaxConfig followerConfig = new SparkMaxConfig();
+        followerConfig.follow(MOTOR_LEADER, true);
+        MOTOR_LEADER.configure(elevatorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        MOTOR_FOLLOWER.configure(followerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+
     }
 
     @Override
