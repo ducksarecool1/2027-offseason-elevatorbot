@@ -21,9 +21,8 @@ import first.robot.subsystems.elevator.ElevatorSubsystem;
 public class Robot extends LoggedOpModeRobot {
   private static final String DEFAULT_AUTO = "Default";
   private static final String CUSTOM_AUTO = "My Auto";
-  //private static final CommandXboxController DRIVE_CONTROLLER = new CommandXboxController(0);
-  //private static final CommandXboxController OP_CONTROLLER = new CommandXboxController(1);
-  public final ElevatorSubsystem elevator;
+  public static final CommandXboxController DRIVE_CONTROLLER = new CommandXboxController(0);
+  public ElevatorSubsystem elevator;
   private String autoSelected;
   private final Selectable<String> chooser = new Selectable<>();
 
