@@ -19,10 +19,18 @@ public class ElevatorSubsystem implements Mechanism{
     public Command runVoltageCommand(DoubleSupplier voltage) {
         return run(coroutine -> {
             while (true) {
-                io.setVoltage(voltage.getAsDouble());
+                if (inputs.positionMeters==ElevatorConstants.MAX_HEIGHT && voltage.getAsDouble()>ElevatorConstants.kG) {
+                    io.setVoltage(ElevatorConstants.kG);
+                }
+                else if (inputs.positionMeters==ElevatorConstants.MIN_HEIGHT && voltage.getAsDouble()<ElevatorConstants.kG) {
+                    io.setVoltage(ElevatorConstants.kG);
+                }
+                else{
+                    io.setVoltage(voltage.getAsDouble());
+                }
                 coroutine.yield();
             }
-        }).whenCanceled(() -> io.setVoltage(0)).named("Move Elevator");
+        }).whenCanceled(() -> io.setVoltage(ElevatorConstants.kG)).named("Move Elevator");
     }
 
 }
