@@ -5,9 +5,11 @@ import org.wpilib.hardware.bus.CANPort;
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
-import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkMaxConfig;
+
+import first.robot.util.MathHelpers;
 
 public class ElevatorIOReal implements ElevatorIO {
     private final SparkMax MOTOR_LEADER;
@@ -28,8 +30,14 @@ public class ElevatorIOReal implements ElevatorIO {
     }
 
     @Override
-    public void setVoltage(double voltage) {
-        MOTOR_LEADER.setVoltage(voltage);
+    public void setVoltage(double voltage, ElevatorIOInputs inputs) {
+        if (inputs.positionMeters > ElevatorConstants.MAX_HEIGHT && voltage > 0) {
+            MOTOR_LEADER.setVoltage(ElevatorConstants.kG);
+        } else if (inputs.positionMeters < ElevatorConstants.MIN_HEIGHT && voltage < 0) {
+            MOTOR_LEADER.setVoltage(ElevatorConstants.kG);
+        } else {
+            MOTOR_LEADER.setVoltage(MathHelpers.clampVoltage(voltage));
+        }
     }
 
     @Override

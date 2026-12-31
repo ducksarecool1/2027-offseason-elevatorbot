@@ -7,8 +7,6 @@ package first.robot;
 import org.littletonrobotics.junction.LoggedOpModeRobot;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandXboxController;
-import org.wpilib.tunable.Selectable;
-import org.wpilib.tunable.Tunables;
 
 import first.robot.subsystems.elevator.ElevatorIO;
 import first.robot.subsystems.elevator.ElevatorSubsystem;
@@ -19,21 +17,14 @@ import first.robot.subsystems.elevator.ElevatorSubsystem;
  * this project, you must also update the Main.java file in the project.
  */
 public class Robot extends LoggedOpModeRobot {
-  private static final String DEFAULT_AUTO = "Default";
-  private static final String CUSTOM_AUTO = "My Auto";
   public static final CommandXboxController DRIVE_CONTROLLER = new CommandXboxController(0);
   public ElevatorSubsystem elevator;
-  private String autoSelected;
-  private final Selectable<String> chooser = new Selectable<>();
 
   /**
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
    */
   public Robot() {
-    chooser.addDefault("Default Auto", DEFAULT_AUTO);
-    chooser.add("My Auto", CUSTOM_AUTO);
-    Tunables.publish("Auto choices", chooser);
     elevator = new ElevatorSubsystem(ElevatorIO.getIOByMode());
   }
   

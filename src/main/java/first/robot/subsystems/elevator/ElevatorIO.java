@@ -5,7 +5,7 @@ import org.littletonrobotics.junction.AutoLog;
 import first.robot.Robot;
 
 public interface ElevatorIO {
-    public default void setVoltage(double voltage) {
+    public default void setVoltage(double voltage, ElevatorIOInputs inputs) {
 
     }
 
