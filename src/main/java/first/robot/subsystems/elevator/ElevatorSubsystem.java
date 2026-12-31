@@ -2,22 +2,24 @@ package first.robot.subsystems.elevator;
 
 
 import java.util.function.DoubleSupplier;
-import org.wpilib.command3.Mechanism;
-import org.wpilib.command3.Command;
 
-import first.robot.subsystems.elevator.ElevatorIO.ElevatorIOInputs;
+import org.wpilib.command3.Command;
+import org.wpilib.command3.Mechanism;
 
 public class ElevatorSubsystem implements Mechanism{
     private ElevatorIO io;
     private ElevatorIOInputsAutoLogged inputs = new ElevatorIOInputsAutoLogged(); 
-
-    public ElevatorSubsystem() {
+    
+    
+    public ElevatorSubsystem(ElevatorIO io) {
+        this.io = io;
         setDefaultCommand(stopVoltageCommand());
     }
 
     public Command runVoltageCommand(DoubleSupplier voltage) {
         return run(coroutine -> {
             while (true) {
+
                 io.setVoltage(voltage.getAsDouble());
                 coroutine.yield();
             }
@@ -28,8 +30,8 @@ public class ElevatorSubsystem implements Mechanism{
         return run(coroutine -> {
             while (true) {
                 io.setVoltage(ElevatorConstants.kG);
+                coroutine.yield();
             }
         }).named("Stop running Elevator");
     }
-
 }
